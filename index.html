@@ -10,14 +10,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:#8fa39a;font:600 14px 
 h1{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top));margin:0;font:22px Bungee,sans-serif;color:#ffd21f;text-shadow:0 3px 0 #3d1466}
 #info{position:fixed;left:16px;top:calc(44px + env(safe-area-inset-top));text-shadow:0 1px 3px #000}
 nav{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-button{font:800 14px Nunito,sans-serif;background:#4b1d80;color:#ffd21f;border:2px solid #ffd21f;border-radius:6px;padding:10px 14px}
+button{touch-action:none;user-select:none;-webkit-user-select:none;font:800 14px Nunito,sans-serif;background:#4b1d80;color:#ffd21f;border:2px solid #ffd21f;border-radius:6px;padding:10px 14px}
+h1{display:none}
+#info{top:calc(10px + env(safe-area-inset-top));left:10px;background:#0b1a33cc;border-radius:10px;padding:8px 12px;font-size:12px;display:none}
+nav{display:none}
+nav button{position:fixed;z-index:2;bottom:calc(14px + env(safe-area-inset-bottom));background:#0b1a33cc;border-color:#fff8;color:#fff}
+#kiri,#kanan{width:76px;height:76px;border-radius:50%}#kiri{left:14px}#kanan{left:100px}
+#gas,#rem{height:110px;width:62px;background:repeating-linear-gradient(#ccc 0 8px,#555 8px 12px);color:#000}#gas{right:14px}#rem{right:86px;height:76px!important}
+nav #horn{right:14px;bottom:136px}
+nav #cam,nav #time,nav #rain{top:10px;bottom:auto;padding:6px 8px;font-size:11px}#cam{right:10px}#time{right:110px}#rain{right:208px}
+#speedo,#peta{position:fixed;display:none;border-radius:50%;background:#0b1a33cc}
+#speedo{right:14px;top:56px;width:84px;height:84px;place-content:center;text-align:center;border:5px solid #35d06a;font:22px Bungee,sans-serif}
+#peta{left:186px;bottom:14px;width:110px;height:110px;border:3px solid #fff8}
+.layar{position:fixed;inset:0;z-index:8;overflow:auto;padding:16px;background:linear-gradient(#1f7ae0cc,#0b1a33ee)}
+.layar h2{font:28px Bungee,sans-serif;color:#ffd21f;margin:0 0 10px;text-shadow:0 3px 0 #0b1a33}
+.menu button{display:block;width:220px;text-align:left;margin:6px 0;background:#0b1a33;color:#fff;border:0}
+.menu button.utama{background:#ffd21f;color:#0b1a33}button:disabled{opacity:.45}
+.pilih{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.pilih button{width:120px;height:90px}
 </style>
 
 </head>
 <body>
 <h1>Journey Home</h1>
 <div id="info">Memuat… </div>
-<nav><button id="gas">Kecepatan: sedang</button><button id="cam">Ganti kamera</button><button id="time">Jadi malam</button><button id="rain">Hentikan hujan</button></nav>
+<nav><button id="kiri">◀ Kiri</button><button id="rem">Rem</button><button id="gas">Gas</button><button id="kanan">Kanan ▶</button><button id="horn">Klakson</button><button id="cam">Ganti kamera</button><button id="time">Jadi malam</button><button id="rain">Hentikan hujan</button></nav>
 <script src="app.js"></script>
 </body>
 </html>
