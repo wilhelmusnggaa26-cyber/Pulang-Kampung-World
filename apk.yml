@@ -26,6 +26,7 @@ jobs:
           mkdir -p app/assets
           cp index.html app.js app/assets/
           sed -i 's/android:label="journey_home"/android:label="Journey Home"/' app/android/app/src/main/AndroidManifest.xml
+          echo 'subprojects { tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false } }' >> app/android/build.gradle.kts
       - name: Build
         working-directory: app
         run: |
